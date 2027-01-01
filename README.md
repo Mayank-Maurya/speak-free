@@ -14,7 +14,7 @@ You need an Apple Silicon Mac, a recent Xcode (tested with 27.3 on macOS 26.6) a
 
 ```bash
 xcodebuild -downloadComponent MetalToolchain   # once; skip if already installed
-git clone git@github.com:Mayank-Maurya/speak-free.git
+git clone https://github.com/Mayank-Maurya/speak-free.git
 cd speak-free
 ./scripts/install-local.sh
 ```
