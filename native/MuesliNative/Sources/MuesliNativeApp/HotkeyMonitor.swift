@@ -127,6 +127,9 @@ final class HotkeyMonitor {
     var onShortTap: (() -> Void)?
     var targetKeyCode: UInt16 = 55
     var doubleTapEnabled: Bool = true
+    /// Off: holding a bare key does nothing and only a double-tap starts recording.
+    /// Ignored while double-tap is off, so the key can always start something.
+    var holdStartsRecording = true
     var combinationActivation: CombinationActivation = .toggle
     /// Meeting shortcuts retain their hold guard; dictation opts into press-to-toggle.
     var combinationToggleRequiresHold = true
@@ -852,6 +855,15 @@ final class HotkeyMonitor {
                         toggleActive = true
                         cancelTimers()
                         onToggleStart?()
+                        return
+                    }
+
+                    if !holdStartsRecording, doubleTapEnabled {
+                        // No mic and no cue yet; a press this long is a hold, not a tap.
+                        let held = DispatchWorkItem { [weak self] in self?.otherKeyPressed = true }
+                        cancelTimers()
+                        startWorkItem = held
+                        scheduleAfter(startDelay, held)
                         return
                     }
 

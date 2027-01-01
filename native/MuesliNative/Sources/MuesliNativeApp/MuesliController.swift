@@ -1478,6 +1478,7 @@ public final class MuesliController: NSObject {
         }
         hotkeyMonitor.onToggleStop = { [weak self] in self?.handleToggleStop() }
         hotkeyMonitor.doubleTapEnabled = config.enableDoubleTapDictation
+        hotkeyMonitor.holdStartsRecording = config.holdToDictate
         hotkeyMonitor.combinationActivation = config.dictationCombinationActivation
         hotkeyMonitor.combinationToggleRequiresHold = false
         hotkeyMonitor.registersCombinationGlobally = true
@@ -2633,6 +2634,7 @@ public final class MuesliController: NSObject {
         statusBarController?.refreshIcon()
         indicator.refreshIcon()
         hotkeyMonitor.doubleTapEnabled = config.enableDoubleTapDictation
+        hotkeyMonitor.holdStartsRecording = config.holdToDictate
         computerUseHotkeyMonitor.doubleTapEnabled = config.enableDoubleTapDictation
         if !isDictationTestMode { hotkeyMonitor.combinationActivation = config.dictationCombinationActivation }
         quilHotkeyMonitor.doubleTapEnabled = config.enableDoubleTapDictation

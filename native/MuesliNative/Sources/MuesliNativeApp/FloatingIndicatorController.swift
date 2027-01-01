@@ -3059,7 +3059,7 @@ final class FloatingIndicatorController: NSObject {
         frameSize: NSSize,
         config: AppConfig
     ) -> (pill: CGRect, title: String, font: NSFont, textWidth: CGFloat) {
-        let title = "Click or \(config.isDictationCombinationToggle ? "press" : "hold") \(config.dictationHotkey.label) to start dictating"
+        let title = "Click or \(config.dictationStartGesture.lowercased()) \(config.dictationHotkey.label) to start dictating"
         let font = AppFonts.font(size: 13, weight: .regular)
         let textWidth = ceil((title as NSString).size(withAttributes: [.font: font]).width) + 4
         let pad: CGFloat = 14

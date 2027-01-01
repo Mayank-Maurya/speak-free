@@ -14,6 +14,8 @@ final class BottomPillTests {
         var config = AppConfig()
         config.indicatorAnchor = .bottomCenter
         config.indicatorHoverStyle = .shortcutPill
+        config.dictationHotkey = HotkeyConfig(keyCode: 63, label: "Fn")
+        config.holdToDictate = false
         store.save(config)
         let indicator = FloatingIndicatorController(configStore: store, pointerLocation: { [unowned self] in pointer })
         defer { indicator.close(); try? FileManager.default.removeItem(at: directory) }

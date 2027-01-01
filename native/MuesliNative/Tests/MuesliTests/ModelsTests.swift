@@ -3407,6 +3407,53 @@ struct HotkeyMonitorTests {
         #expect(cancels == 0)
     }
 
+    @Test("with hold off, only a double press starts and one press stops")
+    func holdOffNeedsDoublePress() {
+        let scheduler = ManualHotkeyScheduler()
+        let monitor = scheduler.makeMonitor()
+        monitor.targetKeyCode = 63
+        monitor.holdStartsRecording = false
+        var events: [String] = []
+        monitor.onArm = { events.append("arm") }
+        monitor.onPrepare = { events.append("prepare") }
+        monitor.onStart = { events.append("holdStart") }
+        monitor.onStop = { events.append("holdStop") }
+        monitor.onCancel = { events.append("cancel") }
+        monitor.onShortTap = { events.append("shortTap") }
+        monitor.onToggleStart = { events.append("start") }
+        monitor.onToggleStop = { events.append("stop") }
+        func press(for duration: TimeInterval = 0.08, thenWait gap: TimeInterval = 0.1) {
+            monitor.handleFlagsChanged(keyCode: 63, flags: .function)
+            scheduler.advance(by: duration)
+            monitor.handleFlagsChanged(keyCode: 63, flags: [])
+            scheduler.advance(by: gap)
+        }
+
+        press(thenWait: 1)
+        press(for: 2)
+        #expect(events.isEmpty, "One press or a hold does nothing")
+        press(thenWait: 1)
+        #expect(events.isEmpty, "A hold is not the first half of a double press")
+
+        press(); press(thenWait: 1)
+        #expect(events == ["start"])
+        press(thenWait: 1)
+        #expect(events == ["start", "stop"])
+        press(thenWait: 1)
+        #expect(events == ["start", "stop"], "The stopping press does not seed another start")
+
+        monitor.handleFlagsChanged(keyCode: 63, flags: .function)
+        monitor.handleKeyDown(keyCode: 123)
+        monitor.handleFlagsChanged(keyCode: 63, flags: [])
+        press(thenWait: 1)
+        #expect(events == ["start", "stop"], "Fn with another key is not the first half of a double press")
+
+        events = []
+        monitor.doubleTapEnabled = false
+        press(for: 1)
+        #expect(events.contains("holdStart"), "Holding still works when double-tap is off")
+    }
+
     @Test("external cancellation resets active double-tap without stop callback")
     @MainActor
     func externalCancellationResetsDoubleTap() {
@@ -5144,6 +5191,13 @@ struct HotkeyConfigTests {
         #expect(orphanedToggle.dictationStartPrompt == "Hold \(HotkeyConfig.default.label) to dictate")
         #expect(decoded.isDictationCombinationToggle)
         #expect(decoded.dictationStartPrompt == "Press \(decoded.dictationHotkey.label) to dictate")
+
+        var holdOff = AppConfig()
+        holdOff.holdToDictate = false
+        holdOff = try JSONDecoder().decode(AppConfig.self, from: JSONEncoder().encode(holdOff))
+        #expect(holdOff.dictationStartPrompt == "Double-press \(HotkeyConfig.default.label) to dictate")
+        holdOff.enableDoubleTapDictation = false
+        #expect(holdOff.dictationStartPrompt == "Hold \(HotkeyConfig.default.label) to dictate")
 
         for invalid in [
             #"{"keyCode": 65535, "label": "⇧A", "combinationModifiers": 131072, "combinationKeyCode": 0}"#,

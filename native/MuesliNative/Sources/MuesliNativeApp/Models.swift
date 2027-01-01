@@ -2600,6 +2600,7 @@ struct AppConfig: Codable, Equatable {
         }
     }
     var enableDoubleTapDictation: Bool = true
+    var holdToDictate: Bool = true
     var enableBufferedLiveDictation: Bool = false
     /// Only applies when the dictation shortcut is a key combination.
     var dictationCombinationActivation: HotkeyMonitor.CombinationActivation = .pushToTalk
@@ -2610,8 +2611,12 @@ struct AppConfig: Codable, Equatable {
 
     /// The shortcut pill is always black; the other styles follow the accent colour.
     var indicatorSurfaceHex: String { indicatorHoverStyle == .shortcutPill ? "000000" : recordingColorHex }
+    var dictationStartGesture: String {
+        if isDictationCombinationToggle { return "Press" }
+        return !holdToDictate && enableDoubleTapDictation && !dictationHotkey.isCombination ? "Double-press" : "Hold"
+    }
     var dictationStartPrompt: String {
-        "\(isDictationCombinationToggle ? "Press" : "Hold") \(dictationHotkey.label) to dictate"
+        "\(dictationStartGesture) \(dictationHotkey.label) to dictate"
     }
     var pasteShortcut: PasteShortcut = .automatic
     var hotkeyTriggerThresholdMS: Int = HotkeyTriggerTiming.defaultThresholdMilliseconds
@@ -2836,6 +2841,7 @@ struct AppConfig: Codable, Equatable {
         case followSystemAppearance = "follow_system_appearance"
         case ultraDarkAppearance = "ultra_dark_appearance"
         case enableDoubleTapDictation = "enable_double_tap_dictation"
+        case holdToDictate = "hold_to_dictate"
         case enableBufferedLiveDictation = "enable_buffered_live_dictation"
         case dictationCombinationActivation = "dictation_combination_activation"
         case pasteShortcut = "paste_shortcut"
@@ -3148,6 +3154,7 @@ struct AppConfig: Codable, Equatable {
         iCloudSyncEnabled = (try? c.decode(Bool.self, forKey: .iCloudSyncEnabled)) ?? defaults.iCloudSyncEnabled
         showIOSCompanionPrompt = (try? c.decode(Bool.self, forKey: .showIOSCompanionPrompt)) ?? defaults.showIOSCompanionPrompt
         enableDoubleTapDictation = (try? c.decode(Bool.self, forKey: .enableDoubleTapDictation)) ?? defaults.enableDoubleTapDictation
+        holdToDictate = (try? c.decode(Bool.self, forKey: .holdToDictate)) ?? defaults.holdToDictate
         enableBufferedLiveDictation = (try? c.decode(Bool.self, forKey: .enableBufferedLiveDictation)) ?? defaults.enableBufferedLiveDictation
         dictationCombinationActivation = (try? c.decode(
             HotkeyMonitor.CombinationActivation.self,
