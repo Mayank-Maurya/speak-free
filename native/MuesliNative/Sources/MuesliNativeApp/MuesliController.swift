@@ -13062,6 +13062,7 @@ public final class MuesliController: NSObject {
             promptID: candidate.id,
             title: "Meeting detected",
             subtitle: title,
+            actionLabel: "Start Notetaker",
             preferredScreen: preferredScreen,
             atNotch: config.recordingIndicatorStyle == .notch,
             expandedNotchFrame: indicator.expandedNotchFrame,

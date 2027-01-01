@@ -236,9 +236,9 @@ final class MeetingNotificationController {
         contentView.wantsLayer = true
         let cardView = NSView(frame: NSRect(x: cardX, y: 0, width: cardWidth, height: cardHeight))
         cardView.wantsLayer = true
-        cardView.layer?.cornerRadius = 10
+        cardView.layer?.cornerRadius = 16
         cardView.layer?.masksToBounds = true
-        cardView.layer?.backgroundColor = NSColor(red: 0.10, green: 0.10, blue: 0.12, alpha: 0.97).cgColor
+        cardView.layer?.backgroundColor = NSColor.black.withAlphaComponent(0.94).cgColor
         cardView.layer?.borderWidth = 1
         cardView.layer?.borderColor = (tone == .error
             ? Self.errorTintColor.withAlphaComponent(0.38)
@@ -351,13 +351,10 @@ final class MeetingNotificationController {
             startButton.font = AppFonts.font(size: 12, weight: .medium)
             startButton.frame = NSRect(x: buttonX, y: 15, width: buttonWidth, height: 30)
             startButton.wantsLayer = true
-            // Both fills carry white text at >5:1 contrast on this dark card.
-            startButton.layer?.backgroundColor = (tone == .error
-                ? Self.errorButtonColor
-                : NSColor.muesliHex(MuesliTheme.defaultAccentLightHex)).cgColor
-            startButton.layer?.cornerRadius = 6
+            startButton.layer?.backgroundColor = (tone == .error ? Self.errorButtonColor : .white).cgColor
+            startButton.layer?.cornerRadius = 15
             startButton.isBordered = false
-            Self.applyTitleColor(.white, to: startButton)
+            Self.applyTitleColor(tone == .error ? .white : .black, to: startButton)
             cardView.addSubview(startButton)
         }
 
@@ -370,7 +367,7 @@ final class MeetingNotificationController {
         progressBar.frame = CGRect(x: 0, y: 0, width: view.bounds.width - 2 * inset, height: height)
         progressBar.backgroundColor = (tone == .error
             ? Self.errorTintColor.withAlphaComponent(0.85)
-            : NSColor(red: 0.3, green: 0.6, blue: 1.0, alpha: 0.8)).cgColor
+            : NSColor.white.withAlphaComponent(0.35)).cgColor
         view.layer?.addSublayer(progressBar)
         self.progressLayer = progressBar
 
@@ -658,15 +655,8 @@ final class MeetingNotificationController {
         margin: CGFloat
     ) -> NSRect {
         let visible = screen.visibleFrame
-        let x = min(
-            max(visible.maxX - width - margin, visible.minX + margin),
-            visible.maxX - width
-        )
-        let y = min(
-            max(visible.maxY - height - margin, visible.minY + margin),
-            visible.maxY - height
-        )
-        return NSRect(x: x, y: y, width: width, height: height)
+        // Bottom centre, clear of the dictation pill, which opens to 40 pt there.
+        return NSRect(x: (visible.midX - width / 2).rounded(), y: visible.minY + 40 + margin, width: width, height: height)
     }
 
     private func uniqueScreens(_ screens: [NSScreen]) -> [NSScreen] {
