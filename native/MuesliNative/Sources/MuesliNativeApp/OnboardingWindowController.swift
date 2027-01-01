@@ -162,8 +162,9 @@ final class OnboardingWindowController: NSObject, NSWindowDelegate {
                 controller: controller,
                 appState: controller.appState,
                 initialCohereLanguage: controller.config.resolvedCohereLanguage,
+                initialHotkey: controller.config.dictationHotkey,
                 initialUseCase: controller.config.resolvedOnboardingUseCase,
-                initialSummaryBackend: .chatGPT
+                initialSummaryBackend: .resolved(controller.config.meetingSummaryBackend)
             )
         }
         let host = NSHostingView(rootView: rootView)
