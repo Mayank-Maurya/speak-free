@@ -1,3 +1,37 @@
+# Muesli Flow
+
+A fork of [Muesli](https://github.com/Muesli-HQ/muesli) (MIT) for dictation and meeting notes that run on your own Mac. It is not affiliated with Muesli or with Wispr Flow.
+
+| | |
+|---|---|
+| <img src="assets/flow/resting-line.png" width="330" alt="A thin black line"> | A black line always waits at the bottom centre of the screen. |
+| <img src="assets/flow/recording.png" width="130" alt="Recording pill with cancel, level bars and stop"> | **Press Fn twice** to start, speak, then **press Fn once** to stop. Your words are typed where the cursor is. Clicking the line works too. |
+| <img src="assets/flow/meeting-card.png" width="330" alt="Meeting detected, Start Notetaker"> | When a meeting starts, a card offers to take notes. |
+
+## Install this fork
+
+You need an Apple Silicon Mac, a recent Xcode (tested with 27.3 on macOS 26.6) and about 15 GB of free space for the build.
+
+```bash
+xcodebuild -downloadComponent MetalToolchain   # once; skip if already installed
+git clone git@github.com:Mayank-Maurya/muesli-flow.git
+cd muesli-flow
+./scripts/install-local.sh
+```
+
+The first build downloads its dependencies and takes a while. It installs `/Applications/MuesliDev.app` and opens it.
+
+1. Quit any other dictation app that uses Fn.
+2. Follow the setup and allow the permissions it asks for.
+3. Choose a speech model in **Models**: Parakeet for English, or TinyASR with its Hindi pack for Hindi and Hinglish.
+4. Download the Gemma model when asked, for meeting summaries on your Mac. If you choose a cloud provider for summaries instead, transcripts are sent to it.
+
+If Fn stops working after a rebuild, turn MuesliDev off and on under System Settings > Privacy & Security > Accessibility and Input Monitoring. To update, run `git pull` and the install script again.
+
+---
+
+The rest of this page is the original Muesli README.
+
 <p align="center">
   <img src="assets/muesli-readme-og.jpg" alt="Muesli - Speech that is free, Speech that is yours" width="900" />
 </p>
