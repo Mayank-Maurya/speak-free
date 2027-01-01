@@ -3407,6 +3407,14 @@ struct HotkeyMonitorTests {
         #expect(cancels == 0)
     }
 
+    @Test("only the Globe key is blocked; Fn and ordinary keys pass")
+    func globeKeyBlocking() {
+        #expect(GlobeKeyBlocker.blocks(.keyDown, keyCode: 179))
+        #expect(GlobeKeyBlocker.blocks(.keyUp, keyCode: 179))
+        #expect(!GlobeKeyBlocker.blocks(.flagsChanged, keyCode: 63))
+        #expect(!GlobeKeyBlocker.blocks(.keyDown, keyCode: 49))
+    }
+
     @Test("with hold off, only a double press starts and one press stops")
     func holdOffNeedsDoublePress() {
         let scheduler = ManualHotkeyScheduler()

@@ -164,6 +164,7 @@ final class HotkeyMonitor {
 
     private var globalMonitor: Any?
     private var localMonitor: Any?
+    private var globeKeyBlocker: GlobeKeyBlocker?
     private var registeredHotKey: EventHotKeyRef?
     private var registeredHotKeyHandler: EventHandlerRef?
     // Every monitor installs a handler on the same application target, so each
@@ -283,6 +284,11 @@ final class HotkeyMonitor {
             return event
         }
 
+        if targetKeyCode == 63, !isCombinationMode {
+            globeKeyBlocker = GlobeKeyBlocker()
+            if globeKeyBlocker == nil { fputs("[hotkey] Globe key not blocked: no Accessibility permission\n", stderr) }
+        }
+
         if globalMonitor != nil || localMonitor != nil {
             fputs("[hotkey] event monitors started\n", stderr)
         } else {
@@ -302,6 +308,7 @@ final class HotkeyMonitor {
         }
         globalMonitor = nil
         localMonitor = nil
+        globeKeyBlocker = nil
         if let registeredHotKey {
             UnregisterEventHotKey(registeredHotKey)
             self.registeredHotKey = nil
