@@ -15146,6 +15146,7 @@ public final class MuesliController: NSObject {
 
     /// The pill's and notch's cancel and finish actions for every activity.
     private func installDictationIndicatorActions() {
+        indicator.onStartToggleDictation = { [weak self] in self?.hotkeyMonitor.startToggleMode() }
         indicator.onStopToggleDictation = { [weak self] in
             guard let self else { return }
             if self.hotkeyMonitor.isToggleRecording {

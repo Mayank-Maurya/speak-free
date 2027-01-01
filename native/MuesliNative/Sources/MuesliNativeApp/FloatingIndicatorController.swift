@@ -395,7 +395,7 @@ final class FloatingIndicatorController: NSObject {
     private var idleHoverPromptOpacity: CGFloat = 0.75
     private var messageTextOpacity: CGFloat = 0.92
     private enum PointerClickTarget: Equatable {
-        case none, cancelPreparing, cancelComputerUse, cancelDictation, stopToggleDictation
+        case none, cancelPreparing, cancelComputerUse, cancelDictation, startToggleDictation, stopToggleDictation
     }
     private var mouseDownClickTarget: PointerClickTarget?
     private var mouseDownAllowsOptionClick = false
@@ -561,6 +561,7 @@ final class FloatingIndicatorController: NSObject {
         }
     }
 
+    var onStartToggleDictation: (() -> Void)?
     var onStopToggleDictation: (() -> Void)?
 
     var onCancelComputerUse: (() -> Void)?
@@ -677,6 +678,10 @@ final class FloatingIndicatorController: NSObject {
             return x < 30 ? .cancelDictation : .stopToggleDictation
         }
         if state == .recording { return .stopToggleDictation }
+        if state == .idle, !isShowingLoading, !isShowingFloatingNotice, nothingHeardWork == nil,
+           lastLoadedConfig?.indicatorHoverStyle == .shortcutPill {
+            return .startToggleDictation
+        }
         return .none
     }
 
@@ -689,6 +694,7 @@ final class FloatingIndicatorController: NSObject {
         case .none: return
         case .cancelPreparing, .cancelDictation: onCancelDictation?()
         case .cancelComputerUse: onCancelComputerUse?()
+        case .startToggleDictation: onStartToggleDictation?()
         case .stopToggleDictation: onStopToggleDictation?()
         }
     }
@@ -3053,7 +3059,7 @@ final class FloatingIndicatorController: NSObject {
         frameSize: NSSize,
         config: AppConfig
     ) -> (pill: CGRect, title: String, font: NSFont, textWidth: CGFloat) {
-        let title = config.dictationStartPrompt
+        let title = "Click or \(config.isDictationCombinationToggle ? "press" : "hold") \(config.dictationHotkey.label) to start dictating"
         let font = AppFonts.font(size: 13, weight: .regular)
         let textWidth = ceil((title as NSString).size(withAttributes: [.font: font]).width) + 4
         let pad: CGFloat = 14
