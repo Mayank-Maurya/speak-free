@@ -1,0 +1,10 @@
+{
+  "indicator_anchor": "bottom_center",
+  "indicator_hover_style": "shortcut_pill",
+  "dictation_hotkey": {"keyCode": 63, "label": "Fn"},
+  "enable_double_tap_dictation": true,
+  "hold_to_dictate": false,
+  "onboarding_use_case": "dictation_and_meetings",
+  "meeting_auto_stop_enabled": true,
+  "meeting_summary_backend": "gemma_mlx"
+}
