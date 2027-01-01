@@ -823,7 +823,7 @@ final class FloatingIndicatorController: NSObject {
         let card = copiedCardPanel ?? IndicatorCardPanel()
         copiedCardPanel = card
         copiedCardOwnsPill = true
-        card.model.surface = RecordingIndicatorColors.forHex(config.recordingColorHex).surface
+        card.model.surface = RecordingIndicatorColors.forHex(config.indicatorSurfaceHex).surface
         card.onDismiss = { [weak self] in self?.copiedCardDidDismiss() }
         card.showCopied(text: text, recent: recent, anchor: anchor, duration: duration)
     }
@@ -893,7 +893,7 @@ final class FloatingIndicatorController: NSObject {
         let anchor = pillFrame ?? frameForState(.recording, config: config)
         let card = holdHintPanel ?? IndicatorCardPanel()
         holdHintPanel = card
-        card.model.surface = RecordingIndicatorColors.forHex(config.recordingColorHex).surface
+        card.model.surface = RecordingIndicatorColors.forHex(config.indicatorSurfaceHex).surface
         card.showHoldHint(keyLabel: keyLabel, anchor: anchor, duration: duration)
     }
 
@@ -956,7 +956,7 @@ final class FloatingIndicatorController: NSObject {
         iconLabel.alphaValue = 0
 
         // The same solid surface the dictation used, and its readable mark colour.
-        let colors = RecordingIndicatorColors.forHex(config.recordingColorHex)
+        let colors = RecordingIndicatorColors.forHex(config.indicatorSurfaceHex)
         let surface = colors.surface
         let foreground = colors.foreground
         glassView?.isHidden = true
@@ -1698,8 +1698,8 @@ final class FloatingIndicatorController: NSObject {
         guard let panel, let contentView, let iconLabel, let textLabel else { return }
         pillShowsPlainDictation = state != .idle && isPlainDictation
         // Derived once per saved colour and cached; the timer reads `markPalette`.
-        let colors = RecordingIndicatorColors.forHex(config.recordingColorHex)
-        markPalette = (colors.foreground, colors.voice)
+        let colors = RecordingIndicatorColors.forHex(config.indicatorSurfaceHex)
+        markPalette = (colors.foreground, config.indicatorHoverStyle == .shortcutPill ? colors.foreground : colors.voice)
         cancelMarkOpacity = colors.cancelMarkOpacity
         silentDotOpacity = colors.silentDotOpacity
         idleHotkeyCueOpacity = colors.idleHotkeyCueOpacity
@@ -1867,7 +1867,8 @@ final class FloatingIndicatorController: NSObject {
             } else {
                 // Hands-free plain dictation finishes with a check; the rest keep the stop square.
                 addStopLayer(in: targetFrame.size,
-                             finishColorHex: isPlainDictation && !cursorInsertionStopped ? config.recordingColorHex : nil)
+                             finishColorHex: isPlainDictation && !cursorInsertionStopped ? config.indicatorSurfaceHex : nil,
+                             drawsRedStop: config.indicatorHoverStyle == .shortcutPill)
                 if revealsHandsFreeControls {
                     fadeInStopLayer(duration: duration,
                                     slideBy: growsHandsFree ? widthChange : 0,
@@ -2675,7 +2676,7 @@ final class FloatingIndicatorController: NSObject {
 
     /// The right-hand control: a stop square, or with `finishColorHex` a check
     /// in the deepened surface colour on a circle in the surface's mark colour (white).
-    private func addStopLayer(in size: NSSize, finishColorHex: String? = nil) {
+    private func addStopLayer(in size: NSSize, finishColorHex: String? = nil, drawsRedStop: Bool = false) {
         removeStopLayer()
         guard let contentView else { return }
 
@@ -2685,7 +2686,17 @@ final class FloatingIndicatorController: NSObject {
             stop.frame = CGRect(x: size.width - diameter - 4, y: floor((size.height - diameter) / 2),
                                 width: diameter, height: diameter)
             stop.cornerRadius = diameter / 2
-            stop.backgroundColor = markPalette.foreground.cgColor
+            stop.backgroundColor = drawsRedStop ? NSColor.systemRed.cgColor : markPalette.foreground.cgColor
+            if drawsRedStop {
+                let square = CALayer()
+                square.frame = stop.bounds.insetBy(dx: 4.5, dy: 4.5)
+                square.cornerRadius = 1
+                square.backgroundColor = NSColor.white.cgColor
+                stop.addSublayer(square)
+                contentView.layer?.addSublayer(stop)
+                stopLayer = stop
+                return
+            }
             let check = CAShapeLayer()
             check.frame = stop.bounds
             check.contentsScale = NSScreen.main?.backingScaleFactor ?? 2
@@ -3110,10 +3121,12 @@ final class FloatingIndicatorController: NSObject {
         idleIconBackgroundLayer?.isHidden = false
         idleIconBackgroundLayer?.backgroundColor = isHovered
             ? NSColor.colorWith(hex: 0x111111, alpha: 1).cgColor
-            : NSColor.colorWith(hex: 0x696969, alpha: 0.82).cgColor
-        idleIconBackgroundLayer?.borderWidth = isHovered ? 1 : 0
+            : NSColor.black.withAlphaComponent(0.85).cgColor
+        idleIconBackgroundLayer?.borderWidth = 1
+        // Strong enough at rest to show the black line on a dark wallpaper.
+        idleIconBackgroundLayer?.borderColor = NSColor.white.withAlphaComponent(isHovered ? 0.16 : 0.4).cgColor
         idleIconBackgroundLayer?.frame = isHovered ? pillFrame : restingHandle
-        idleIconBackgroundLayer?.cornerRadius = isHovered ? pillFrame.height / 2 : 5
+        idleIconBackgroundLayer?.cornerRadius = isHovered ? pillFrame.height / 2 : min(restingHandle.width, restingHandle.height) / 2
         CATransaction.commit()
 
         let iconSize = NSSize(width: 15, height: 15)
@@ -3149,7 +3162,7 @@ final class FloatingIndicatorController: NSObject {
     private func applyGlassState(_ state: DictationState, frameSize: NSSize, config: AppConfig,
                                  resizeDuration: TimeInterval = 0) {
         let radius = frameSize.height / 2
-        let themeHex = config.recordingColorHex
+        let themeHex = config.indicatorSurfaceHex
 
         // Plain dictation and the Classic idle pill are a solid accent surface.
         // Other recordings show a translucent accent; everything else frosted glass.
@@ -3850,8 +3863,8 @@ final class FloatingIndicatorController: NSObject {
     ) -> CGRect {
         let inset: CGFloat = 2
         switch placement {
-        case .above: return CGRect(x: (frameSize.width - 30) / 2, y: inset, width: 30, height: 8)
-        case .below: return CGRect(x: (frameSize.width - 30) / 2, y: frameSize.height - inset - 8, width: 30, height: 8)
+        case .above: return CGRect(x: (frameSize.width - 40) / 2, y: inset, width: 40, height: 8)
+        case .below: return CGRect(x: (frameSize.width - 40) / 2, y: frameSize.height - inset - 8, width: 40, height: 8)
         case .leading: return CGRect(x: frameSize.width - inset - 8, y: (frameSize.height - 30) / 2, width: 8, height: 30)
         case .trailing: return CGRect(x: inset, y: (frameSize.height - 30) / 2, width: 8, height: 30)
         }

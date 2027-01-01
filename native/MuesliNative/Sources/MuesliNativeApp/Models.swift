@@ -2608,6 +2608,8 @@ struct AppConfig: Codable, Equatable {
             && dictationCombinationActivation == .toggle
     }
 
+    /// The shortcut pill is always black; the other styles follow the accent colour.
+    var indicatorSurfaceHex: String { indicatorHoverStyle == .shortcutPill ? "000000" : recordingColorHex }
     var dictationStartPrompt: String {
         "\(isDictationCombinationToggle ? "Press" : "Hold") \(dictationHotkey.label) to dictate"
     }
