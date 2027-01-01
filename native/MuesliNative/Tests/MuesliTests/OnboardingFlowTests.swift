@@ -686,7 +686,7 @@ struct OnboardingFlowTests {
         #expect(ExternalAppMigrationLifecycle.pendingDirectImportApps(in: [wispr, willow, granola], states: idleStates).map(\.kind) == [.wisprFlow])
         #expect(ExternalAppMigrationLifecycle.granolaOutcomeSummary(importedCount: 3) == "Imported 3 meetings")
         #expect(ExternalAppMigrationLifecycle.granolaOutcomeSummary(importedCount: 1) == "Imported 1 meeting")
-        #expect(ExternalAppMigrationLifecycle.granolaOutcomeSummary(importedCount: 0) == "Meetings already in muesli")
+        #expect(ExternalAppMigrationLifecycle.granolaOutcomeSummary(importedCount: 0) == "Meetings already in Speak Free")
 
         #expect(throws: ExternalAppMigrationError.localDataUnavailable("Wispr Flow")) {
             _ = try ExternalAppMigrationDiscovery.loadFreshPayload(for: wispr)

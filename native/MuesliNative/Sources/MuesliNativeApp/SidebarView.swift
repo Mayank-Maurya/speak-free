@@ -95,7 +95,7 @@ struct SidebarView: View {
                 label: "Restart",
                 icon: "arrow.clockwise",
                 accessibilityLabel: "Restart to update to \(displayVersion)",
-                tooltip: "muesli \(displayVersion) is ready — open About to restart and update"
+                tooltip: "Speak Free \(displayVersion) is ready — open About to restart and update"
             )
         case .available(let version):
             let displayVersion = SparkleUpdatePresentation.formattedVersion(version)
@@ -103,7 +103,7 @@ struct SidebarView: View {
                 label: "Update",
                 icon: "arrow.down",
                 accessibilityLabel: "Update \(displayVersion) available",
-                tooltip: "muesli \(displayVersion) is available — open About to update"
+                tooltip: "Speak Free \(displayVersion) is available — open About to update"
             )
         case .downloaded(let version):
             let displayVersion = SparkleUpdatePresentation.formattedVersion(version)
@@ -111,7 +111,7 @@ struct SidebarView: View {
                 label: "Install",
                 icon: "arrow.down",
                 accessibilityLabel: "Install update \(displayVersion)",
-                tooltip: "muesli \(displayVersion) is downloaded — open About to install"
+                tooltip: "Speak Free \(displayVersion) is downloaded — open About to install"
             )
         case .idle, .checking, .busy, .downloading, .preparing, .installing, .upToDate, .disabled, .failed:
             return nil
@@ -339,7 +339,7 @@ struct SidebarView: View {
                     }
                     .frame(width: 22, height: 22)
                     .foregroundStyle(MuesliTheme.accent)
-                    Text("muesli")
+                    Text(AppIdentity.displayName)
                         .font(MuesliTheme.title2())
                         .foregroundStyle(MuesliTheme.textPrimary)
                     if let badge = AppIdentity.buildBadge {

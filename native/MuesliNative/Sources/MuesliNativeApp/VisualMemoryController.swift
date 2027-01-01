@@ -364,7 +364,7 @@ final class VisualMemoryController {
     }
 
     private func beginClip(attempt: UUID) async throws {
-        guard let store = meetingStore else { throw ScreenVideoRecorder.error("Meeting video storage is unavailable. Please restart muesli and try again.") }
+        guard let store = meetingStore else { throw ScreenVideoRecorder.error("Meeting video storage is unavailable. Please restart Speak Free and try again.") }
         guard token == attempt, recorder == nil, let filter, recordingMeetingID != nil, !pauseState.isPaused else { return }
         await refreshSpace()
         guard token == attempt, recorder == nil, recordingMeetingID != nil, !pauseState.isPaused else { return }

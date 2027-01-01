@@ -317,7 +317,7 @@ enum MeetingRetranscriptionError: Error, LocalizedError {
     var errorDescription: String? {
         switch self {
         case .controllerUnavailable:
-            return "Meeting re-transcription could not continue because muesli is no longer available."
+            return "Meeting re-transcription could not continue because Speak Free is no longer available."
         case .busy:
             return "Wait for the current recording or transcription to finish before re-transcribing a meeting."
         case .recordingUnavailable:
@@ -6143,15 +6143,15 @@ public final class MuesliController: NSObject {
     ) {
         guard !isPresentingPermissionRestart, !isRelaunchRequested else { return }
         let alert = NSAlert()
-        alert.messageText = "Restart muesli to apply permissions?"
+        alert.messageText = "Restart Speak Free to apply permissions?"
         alert.window.preventsApplicationTerminationWhenModal = false
         let names = permissions.map(\.rawValue).joined(separator: ", ")
         alert.informativeText = onboarding
-            ? "muesli will restart to apply permissions, then reopen at your recording test."
+            ? "Speak Free will restart to apply permissions, then reopen at your recording test."
             : names.isEmpty
-            ? "If you enabled access in System Settings, restart muesli to apply it. The app will reopen automatically."
-            : "If you enabled \(names) in System Settings, restart muesli to apply it. The app will reopen automatically."
-        alert.addButton(withTitle: "Restart muesli")
+            ? "If you enabled access in System Settings, restart Speak Free to apply it. The app will reopen automatically."
+            : "If you enabled \(names) in System Settings, restart Speak Free to apply it. The app will reopen automatically."
+        alert.addButton(withTitle: "Restart Speak Free")
         alert.addButton(withTitle: "Later")
         isPresentingPermissionRestart = true
         let completion: (NSApplication.ModalResponse) -> Void = { [weak self] response in
@@ -6205,8 +6205,8 @@ public final class MuesliController: NSObject {
             self.isRelaunchRequested = false
             self.consumeRelaunchRefused()
             self.presentErrorAlert(
-                title: "muesli couldn’t restart",
-                message: "Close any other open dialogs, then try Restart muesli again in Permissions.",
+                title: "Speak Free couldn’t restart",
+                message: "Close any other open dialogs, then try Restart Speak Free again in Permissions.",
                 aboveExistingSheet: true
             )
         })
@@ -6238,7 +6238,7 @@ public final class MuesliController: NSObject {
         } catch {
             isRelaunchRequested = false
             consumeRelaunchRefused()
-            presentErrorAlert(title: "Couldn’t restart muesli", message: "Quit and reopen muesli to apply permission changes.", aboveExistingSheet: true)
+            presentErrorAlert(title: "Couldn’t restart Speak Free", message: "Quit and reopen Speak Free to apply permission changes.", aboveExistingSheet: true)
             return false
         }
     }
@@ -6349,7 +6349,7 @@ public final class MuesliController: NSObject {
             return .unavailable(message: "Could not resolve paste for this keyboard layout. Record a custom paste shortcut instead.")
         }
         guard !pasteShortcutConflict(chord) else {
-            return .conflict(message: "That paste shortcut overlaps with another muesli shortcut. Change it in Shortcuts first.")
+            return .conflict(message: "That paste shortcut overlaps with another Speak Free shortcut. Change it in Shortcuts first.")
         }
         updateConfig { $0.pasteShortcut = shortcut }
         return .updated
@@ -6468,7 +6468,7 @@ public final class MuesliController: NSObject {
 
     private func modelPreparationFailureMessage(for backend: BackendOption) -> String {
         backend.isDownloaded
-            ? "Model setup failed. Restart muesli or retry from Models."
+            ? "Model setup failed. Restart Speak Free or retry from Models."
             : "Download failed. Check your connection and retry."
     }
 
@@ -6915,7 +6915,7 @@ public final class MuesliController: NSObject {
         ) else { return true }
         let alert = NSAlert()
         alert.messageText = "Allow \(missing.rawValue) to record"
-        alert.informativeText = "Grant access, then try recording again. You can keep using the rest of muesli without it."
+        alert.informativeText = "Grant access, then try recording again. You can keep using the rest of Speak Free without it."
         alert.addButton(withTitle: "Open permissions")
         alert.addButton(withTitle: "Not now")
         presentAlert(alert, fallbackLogContext: "recording permission") { [weak self] response in
@@ -8798,7 +8798,7 @@ public final class MuesliController: NSObject {
             informativeText = "Quitting now will cancel the meeting recording before it has been saved."
         case .recording:
             messageText = "Meeting recording in progress"
-            informativeText = "Quitting now will stop the meeting recording and the current transcript may be lost. Stop the recording first if you want muesli to save notes."
+            informativeText = "Quitting now will stop the meeting recording and the current transcript may be lost. Stop the recording first if you want Speak Free to save notes."
         case .processing:
             messageText = "Meeting transcription in progress"
             informativeText = "Quitting now will interrupt transcription and the meeting notes may not be saved."
@@ -8812,7 +8812,7 @@ public final class MuesliController: NSObject {
         alert.alertStyle = .warning
         alert.messageText = messageText
         alert.informativeText = informativeText
-        alert.addButton(withTitle: "Keep muesli Running")
+        alert.addButton(withTitle: "Keep Speak Free Running")
         alert.addButton(withTitle: "Quit Anyway")
 
         isPresentingMeetingTerminationConfirmation = true
@@ -9645,8 +9645,8 @@ public final class MuesliController: NSObject {
                 if switchCanceled { self.pendingCalendarRecordingSwitch = nil }
                 self.presentErrorAlert(title: "Audio Capture Is Still Stopping",
                     message: switchCanceled
-                        ? "The audio device is not responding. The switch was canceled while muesli saves the captured audio. Start the next recording after the device finishes stopping."
-                        : "The audio device is not responding. muesli is saving the audio already captured. New recording is paused until the device finishes stopping.")
+                        ? "The audio device is not responding. The switch was canceled while Speak Free saves the captured audio. Start the next recording after the device finishes stopping."
+                        : "The audio device is not responding. Speak Free is saving the audio already captured. New recording is paused until the device finishes stopping.")
             }
         }
         meetingCapture = (id, session, occurrence?.identityKey)
@@ -13834,7 +13834,7 @@ public final class MuesliController: NSObject {
             // Settings shortcut on a subsequent attempt, without requesting again.
             let alert = NSAlert()
             alert.messageText = "Allow Screen Recording for computer use"
-            alert.informativeText = "muesli needs Screen Recording permission to see the apps you ask it to use. Enable it in System Settings, then try your command again."
+            alert.informativeText = "Speak Free needs Screen Recording permission to see the apps you ask it to use. Enable it in System Settings, then try your command again."
             alert.addButton(withTitle: "Open permissions")
             alert.addButton(withTitle: "Cancel")
             if alert.runModal() == .alertFirstButtonReturn {
@@ -14167,7 +14167,7 @@ public final class MuesliController: NSObject {
         }
         activeComputerUseTrace = runTrace
         runTrace.record(ComputerUseTraceEvent(kind: "routing", title: "Understanding command",
-                                            body: "Choosing muesli settings or desktop tools.", status: "running"))
+                                            body: "Choosing Speak Free settings or desktop tools.", status: "running"))
         let analyticsModel = AnalyticsModel.computerUse(config)
         let runtime = ComputerUsePlannerRuntime(config: config, writingCoordinator: transcriptionCoordinator, onStatus: { [weak self] status in
             guard let self, self.computerUseCommandTaskID == taskID else { return }
@@ -17593,7 +17593,7 @@ public final class MuesliController: NSObject {
         let alert = NSAlert()
         alert.alertStyle = .warning
         alert.messageText = "Dictation failed. The original recording was kept."
-        alert.informativeText = "muesli could not save a recovery copy. Move this recording to a safe location before temporary files are cleared:\n\(audio.path)"
+        alert.informativeText = "Speak Free could not save a recovery copy. Move this recording to a safe location before temporary files are cleared:\n\(audio.path)"
         if let transcriptURL {
             alert.informativeText += " Available transcript: \(transcriptURL.path)"
         } else if let partialTranscript {
@@ -17631,7 +17631,7 @@ public final class MuesliController: NSObject {
             return "The model could not finish downloading. Check your connection and retry."
         }
         if lowercasedMessage.contains("permission") || lowercasedMessage.contains("microphone") {
-            return "muesli could not access the microphone. Check Microphone permission and try again."
+            return "Speak Free could not access the microphone. Check Microphone permission and try again."
         }
         return "Dictation could not start. Try again in a moment."
     }

@@ -55,7 +55,7 @@ struct DictionaryView: View {
                 controller.requestDictionaryCorrectionAccessibilityEnable()
             }
         } message: {
-            Text("Vocabulary suggestions briefly read focused app text via Accessibility after dictation. Grant access, then relaunch muesli to turn suggestions on.")
+            Text("Vocabulary suggestions briefly read focused app text via Accessibility after dictation. Grant access, then relaunch Speak Free to turn suggestions on.")
         }
         .alert(
             "Vocabulary",
@@ -252,7 +252,7 @@ struct DictionaryView: View {
                     Text("Suggested Corrections")
                         .font(MuesliTheme.headline())
                         .foregroundStyle(MuesliTheme.textPrimary)
-                    Text("Corrections muesli noticed by briefly reading focused app text after dictation.")
+                    Text("Corrections Speak Free noticed by briefly reading focused app text after dictation.")
                         .font(MuesliTheme.caption())
                         .foregroundStyle(MuesliTheme.textTertiary)
                 }

@@ -275,7 +275,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuItemValidation {
         settingsItem.target = self
         appMenu.addItem(settingsItem)
         let whatsNewItem = NSMenuItem(
-            title: "What's New in muesli",
+            title: "What's New in Speak Free",
             action: #selector(AppDelegate.showWhatsNew(_:)),
             keyEquivalent: ""
         )

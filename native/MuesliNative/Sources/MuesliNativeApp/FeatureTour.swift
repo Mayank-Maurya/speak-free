@@ -205,7 +205,7 @@ enum FeatureTourCatalog {
             id: "cursor-aware-formatting",
             eyebrow: "DICTATIONS",
             title: "Formatting that fits your cursor",
-            message: "muesli reads nearby text around your cursor so dictated words match capitalization, spacing, and punctuation automatically—even mid-sentence.",
+            message: "Speak Free reads nearby text around your cursor so dictated words match capitalization, spacing, and punctuation automatically—even mid-sentence.",
             icon: .symbol("text.badge.checkmark"),
             target: .appFormatting,
             liveDemo: .cursorAwareFormatting
@@ -304,7 +304,7 @@ enum FeatureTourCatalog {
                 id: "granola-import",
                 eyebrow: "GRANOLA IMPORT",
                 title: "Import your Granola conversations",
-                message: "Bring meeting notes, summaries and transcripts from a Granola ZIP or CSV export into muesli. Open Meetings → Import → Granola… to preview your meetings before importing.",
+                message: "Bring meeting notes, summaries and transcripts from a Granola ZIP or CSV export into Speak Free. Open Meetings → Import → Granola… to preview your meetings before importing.",
                 icon: .symbol("square.and.arrow.down"),
                 target: .granolaImport
             ),
@@ -375,7 +375,7 @@ enum FeatureTourCatalog {
             FeatureTourStep(
                 id: "global-search",
                 eyebrow: "SEARCH",
-                title: "One search across muesli",
+                title: "One search across Speak Free",
                 message: "Use Search in the sidebar or press ⌘F to find saved dictations, meetings, chats, writing history and Time Turner screen text. Filter by type, date or app, then open a result at its source.",
                 icon: .symbol("magnifyingglass"),
                 target: .searchSidebar

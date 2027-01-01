@@ -633,7 +633,7 @@ struct SettingsView: View {
                     controller.requestDictionaryCorrectionAccessibilityEnable()
                 }
             } message: {
-                Text("Dictionary suggestions briefly read focused app text via Accessibility after dictation. Grant access, then relaunch muesli to turn suggestions on.")
+                Text("Dictionary suggestions briefly read focused app text via Accessibility after dictation. Grant access, then relaunch Speak Free to turn suggestions on.")
             }
             .alert("Reconnect iCloud sync?", isPresented: $isShowingICloudSyncReconnectConfirmation) {
                 Button("Cancel", role: .cancel) {}
@@ -2906,7 +2906,7 @@ struct SettingsView: View {
                 if appState.config.meetingHookEnabled {
                     settingsDetails("Hook details") {
                         VStack(alignment: .leading, spacing: MuesliTheme.spacing8) {
-                            SettingsNote("muesli runs the file directly, not through a shell, so it must already be runnable on its own. Runs, failures and their stderr are logged to meeting-hook.log in muesli's support folder. The hook is stopped after the timeout.")
+                            SettingsNote("Speak Free runs the file directly, not through a shell, so it must already be runnable on its own. Runs, failures and their stderr are logged to meeting-hook.log in Speak Free's support folder. The hook is stopped after the timeout.")
                             Text(verbatim: #"{"schemaVersion":1,"event":"meeting.completed","kind":"meeting","id":42,"completedAt":"2026-01-01T12:00:00Z"}"#)
                                 .font(.system(size: 12, design: .monospaced))
                                 .foregroundStyle(MuesliTheme.textSecondary)
@@ -3268,7 +3268,7 @@ struct SettingsView: View {
                             openRouterSignInError = controller.signOutOpenRouter()
                         }
                         .padding(.trailing, -6)
-                        .help("Remove muesli's local copy of this OpenRouter key")
+                        .help("Remove Speak Free's local copy of this OpenRouter key")
                     } else {
                         Text("Managed externally")
                             .font(MuesliTheme.caption())
@@ -3598,7 +3598,7 @@ struct SettingsView: View {
             )
             Divider().background(MuesliTheme.surfaceBorder)
             settingsCompactRow("Apply System Settings changes") {
-                compactActionButton("Restart muesli…") {
+                compactActionButton("Restart Speak Free…") {
                     controller.confirmPermissionRestart()
                 }
             }

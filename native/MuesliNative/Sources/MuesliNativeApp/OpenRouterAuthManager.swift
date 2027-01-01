@@ -386,7 +386,7 @@ final class OpenRouterAuthManager {
                             case .authorizationCode(let code):
                                 Self.sendHTTPResponse(
                                     status: 200,
-                                    title: "OpenRouter connected to muesli",
+                                    title: "OpenRouter connected to Speak Free",
                                     on: connection
                                 )
                                 timeout.cancel()

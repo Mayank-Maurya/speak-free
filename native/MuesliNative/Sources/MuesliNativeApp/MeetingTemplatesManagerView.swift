@@ -26,7 +26,7 @@ extension SkillEditorDraft {
             }
             prompt = lines.dropFirst(end + 1).joined(separator: "\n").trimmingCharacters(in: .whitespacesAndNewlines)
         }
-        importNote = "Imports the instructions only. Scripts, supporting files and external tools aren’t available in muesli."
+        importNote = "Imports the instructions only. Scripts, supporting files and external tools aren’t available in Speak Free."
     }
 }
 

@@ -25,7 +25,7 @@ struct CalendarMenuActionTests {
                                          meetingURL: URL(string: "https://meet.google.com/abc-defg-hij"))
         event.documents = CalendarInviteDocument.extract(attachments: [["fileUrl": "https://example.com/brief", "title": "Design brief"]])
         let actions = status.meetingActions(event)
-        #expect(actions.items.map(\.title) == ["Join", "Join & Record", "Record Only", "Design brief", "Hide from muesli"])
+        #expect(actions.items.map(\.title) == ["Join", "Join & Record", "Record Only", "Design brief", "Hide from Speak Free"])
         let payload = try #require(actions.items[1].representedObject as? CalendarMenuMeetingPayload)
         #expect(payload.calendarOccurrence == event.resolvedCalendarOccurrence)
         #expect(payload.endDate == event.endDate)
@@ -44,7 +44,7 @@ struct CalendarMenuActionTests {
         status.menuDidClose(menu)
         controller.updateConfig { $0.fetchInviteDocumentTitles = true }
         #expect(await titleResolver.resolve(genericEvent.documents))
-        #expect(status.meetingActions(genericEvent).items.map(\.title) == ["Join", "Join & Record", "Record Only", "Quarterly plan", "Hide from muesli"])
+        #expect(status.meetingActions(genericEvent).items.map(\.title) == ["Join", "Join & Record", "Record Only", "Quarterly plan", "Hide from Speak Free"])
         let record = actions.items[1]
         let recordOnly = actions.items[2]
         controller.appState.isMeetingStarting = true
@@ -54,7 +54,7 @@ struct CalendarMenuActionTests {
         actions.update()
         #expect(record.isEnabled && recordOnly.isEnabled)
         event.meetingURL = nil
-        #expect(status.meetingActions(event).items.map(\.title) == ["Record Only", "Design brief", "Hide from muesli"])
+        #expect(status.meetingActions(event).items.map(\.title) == ["Record Only", "Design brief", "Hide from Speak Free"])
         controller.updateConfig { $0.showInviteDocuments = false }
         #expect(!status.meetingActions(event).items.contains { $0.title == "Design brief" })
         controller.updateConfig { $0.showInviteDocuments = true }
@@ -67,7 +67,7 @@ struct CalendarMenuActionTests {
         #expect(styledRow.attribute(.font, at: 0, effectiveRange: nil) as? NSFont == AppFonts.medium(13))
         #expect(styledRow.attribute(.font, at: styledRow.length - 1, effectiveRange: nil) as? NSFont == AppFonts.regular(11))
         let featured = try #require(row.submenu)
-        let expected = ["Join", "Join & Record", "Record Only", "Quarterly plan", "Hide from muesli"]
+        let expected = ["Join", "Join & Record", "Record Only", "Quarterly plan", "Hide from Speak Free"]
         #expect(featured.items.map(\.title) == expected)
         #expect(menu.items.allSatisfy { !expected.contains($0.title) })
         // Plain item titles inherit this font, including after a provider title update.
@@ -81,10 +81,10 @@ struct CalendarMenuActionTests {
         #expect(controller.joinedCalendarOccurrenceKey == nil)
         controller.openMeetingLink(url, occurrence: occurrence, endDate: genericEvent.endDate, open: { _ in true })
         #expect(status.meetingActions(genericEvent).items.map(\.title) ==
-                ["Reopen Meeting Link", "Start Recording", "Quarterly plan", "Hide from muesli"])
+                ["Reopen Meeting Link", "Start Recording", "Quarterly plan", "Hide from Speak Free"])
         controller.appState.isMeetingStarting = true
         #expect(status.meetingActions(genericEvent).items.map(\.title) ==
-                ["Reopen Meeting Link", "Quarterly plan", "Hide from muesli"])
+                ["Reopen Meeting Link", "Quarterly plan", "Hide from Speak Free"])
         controller.appState.isMeetingStarting = false
         // Opt-in native visual fixture: never starts the controller, queries calendars,
         // opens conference URLs, or records audio. Snapshot only this process's views.

@@ -74,7 +74,7 @@ enum DictationMicrophoneStartupError: Int, LocalizedError, CustomNSError {
         case .deviceUnavailable: return "The selected microphone is no longer available. Check your input device and try again."
         case .ioStoppedAbnormally: return "Core Audio reported that microphone capture stopped unexpectedly. Try again or select another microphone."
         case .queueStoppedUnexpectedly: return "Microphone capture stopped unexpectedly. Try again or select another microphone."
-        case .stillStopping: return "The previous microphone startup is still stopping. Restart muesli if it does not finish."
+        case .stillStopping: return "The previous microphone startup is still stopping. Restart Speak Free if it does not finish."
         }
     }
     var reason: DictationCaptureFailureReason {

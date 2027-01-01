@@ -304,7 +304,7 @@ struct AboutView<AnalyticsControl: View>: View {
             return UpdateBanner(
                 icon: "arrow.triangle.2.circlepath",
                 title: "Checking for updates",
-                message: "Checking for the latest version of muesli.",
+                message: "Checking for the latest version of Speak Free.",
                 tint: MuesliTheme.transcribing,
                 action: appState.canCancelSparkleUpdate ? UpdateBannerAction(
                     title: "Cancel",
@@ -324,8 +324,8 @@ struct AboutView<AnalyticsControl: View>: View {
             let displayVersion = SparkleUpdatePresentation.formattedVersion(version)
             return UpdateBanner(
                 icon: "arrow.up.circle.fill",
-                title: "muesli \(displayVersion) is available",
-                message: "A newer version of muesli is ready to download and install.",
+                title: "Speak Free \(displayVersion) is available",
+                message: "A newer version of Speak Free is ready to download and install.",
                 tint: MuesliTheme.transcribing,
                 action: UpdateBannerAction(
                     title: "Update Now",
@@ -339,8 +339,8 @@ struct AboutView<AnalyticsControl: View>: View {
             let progressLabel = progress.map { " (\(Int((max(0, min(1, $0)) * 100).rounded()))%)" } ?? ""
             return UpdateBanner(
                 icon: "arrow.down.circle",
-                title: "Downloading muesli \(displayVersion)\(progressLabel)",
-                message: "muesli is downloading the update in the background. You can keep working until it is ready to restart.",
+                title: "Downloading Speak Free \(displayVersion)\(progressLabel)",
+                message: "Speak Free is downloading the update in the background. You can keep working until it is ready to restart.",
                 tint: MuesliTheme.transcribing,
                 progress: progress,
                 action: appState.canCancelSparkleUpdate ? UpdateBannerAction(
@@ -354,7 +354,7 @@ struct AboutView<AnalyticsControl: View>: View {
             let displayVersion = SparkleUpdatePresentation.formattedVersion(version)
             return UpdateBanner(
                 icon: "arrow.up.circle.fill",
-                title: "muesli \(displayVersion) is ready to install",
+                title: "Speak Free \(displayVersion) is ready to install",
                 message: "The update has been downloaded and is ready to install.",
                 tint: MuesliTheme.transcribing,
                 action: UpdateBannerAction(
@@ -368,7 +368,7 @@ struct AboutView<AnalyticsControl: View>: View {
             let displayVersion = SparkleUpdatePresentation.formattedVersion(version)
             return UpdateBanner(
                 icon: "arrow.clockwise.circle.fill",
-                title: "Preparing muesli \(displayVersion)",
+                title: "Preparing Speak Free \(displayVersion)",
                 message: "Extracting and verifying the update. Restart to Update will appear as soon as it is ready.",
                 tint: MuesliTheme.transcribing
             )
@@ -376,7 +376,7 @@ struct AboutView<AnalyticsControl: View>: View {
             let displayVersion = SparkleUpdatePresentation.formattedVersion(version)
             return UpdateBanner(
                 icon: "arrow.up.circle.fill",
-                title: "muesli \(displayVersion) is ready to install",
+                title: "Speak Free \(displayVersion) is ready to install",
                 message: "Restart now to apply it, or it will install automatically when you quit.",
                 tint: MuesliTheme.success,
                 action: UpdateBannerAction(
@@ -390,14 +390,14 @@ struct AboutView<AnalyticsControl: View>: View {
             let displayVersion = SparkleUpdatePresentation.formattedVersion(version)
             return UpdateBanner(
                 icon: "arrow.down.circle.fill",
-                title: "Installing muesli \(displayVersion)",
-                message: "Applying the update. muesli will relaunch when installation finishes.",
+                title: "Installing Speak Free \(displayVersion)",
+                message: "Applying the update. Speak Free will relaunch when installation finishes.",
                 tint: MuesliTheme.transcribing
             )
         case .upToDate:
             return UpdateBanner(
                 icon: "checkmark.circle.fill",
-                title: "muesli is up to date",
+                title: "Speak Free is up to date",
                 message: "No updates are required at the moment.",
                 tint: MuesliTheme.success
             )

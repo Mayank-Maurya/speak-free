@@ -124,7 +124,7 @@ struct TimeTurnerTodosView: View {
                     }
                 } label: { Image(systemName: item.remindAt == nil ? "bell" : "bell.badge") }
                 .fixedSize().accessibilityLabel("Remind me about " + item.title)
-                .help("Repeats while muesli is running until completed or turned off")
+                .help("Repeats while Speak Free is running until completed or turned off")
             }
             Button {
                 let db = controller.timeTurnerRecapDatabaseURL
@@ -188,7 +188,7 @@ struct RecapScheduleSettings: View {
             if controller.appState.config.recapSchedule != "off" {
                 SettingsRow(label: "Generate at") { MuesliSettingControl(controller: controller, id: "recap_schedule_hour") }
             }
-            SettingsNote("Runs while muesli is open. The notification opens your recap.")
+            SettingsNote("Runs while Speak Free is open. The notification opens your recap.")
         }.padding(18).frame(width: 480)
         .environment(\.muesliSettingDefinitions, catalog.definitions(for: controller))
     }

@@ -1022,7 +1022,7 @@ struct NotchLiveInstructionView: View {
                 }
             }
             if requiresReview {
-                Text("Your attention is needed. Review the details in muesli.")
+                Text("Your attention is needed. Review the details in Speak Free.")
                     .font(MuesliTheme.caption()).foregroundStyle(.white.opacity(0.65))
                 Button("Review in app", action: onReview).buttonStyle(.borderedProminent)
             }
@@ -1155,7 +1155,7 @@ struct NotchIndicatorView: View {
         HStack(spacing: 0) {
             if geometry.cutout.width > 0 && min(geometry.leftWingWidth, geometry.rightWingWidth) < 78 {
                 Menu {
-                    Button("Open muesli home", action: onOpenHome)
+                    Button("Open Speak Free home", action: onOpenHome)
                     if hasInstruction {
                         Button(expanded ? "Collapse instruction" : "Expand instruction", action: onToggleInstruction)
                     }
@@ -1251,8 +1251,8 @@ struct NotchIndicatorView: View {
                         .frame(maxWidth: .infinity, minHeight: geometry.cutout.height)
                         .contentShape(Rectangle())
                     }
-                    .accessibilityLabel("\(title). \(meetingStatus.map { $0 + ". " } ?? "")Open muesli home")
-                    .help("Open muesli home")
+                    .accessibilityLabel("\(title). \(meetingStatus.map { $0 + ". " } ?? "")Open Speak Free home")
+                    .help("Open Speak Free home")
                     if hasInstruction {
                         Button(action: onToggleInstruction) {
                             Image(systemName: expanded ? "chevron.up" : "chevron.down")
@@ -1385,8 +1385,8 @@ struct NotchIndicatorView: View {
                     .frame(width: targets.home.width, height: targets.home.height)
                     .contentShape(Rectangle())
             }
-            .accessibilityLabel("\(title). Open muesli home")
-            .help("Open muesli home")
+            .accessibilityLabel("\(title). Open Speak Free home")
+            .help("Open Speak Free home")
             .padding(.leading, targets.home.minX)
             Button(action: onCancel) {
                 Image(systemName: "xmark").font(.system(size: 9, weight: .semibold))

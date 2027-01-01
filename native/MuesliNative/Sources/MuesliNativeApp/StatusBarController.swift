@@ -502,7 +502,7 @@ final class StatusBarController: NSObject, NSMenuDelegate, NSMenuItemValidation 
             menu.addItem(vidshot)
         }
         menu.addItem(actionItem(title: "Settings…", action: #selector(MuesliController.openSettingsTab)))
-        menu.addItem(actionItem(title: "What's New in muesli", action: #selector(MuesliController.showWhatsNew)))
+        menu.addItem(actionItem(title: "What's New in Speak Free", action: #selector(MuesliController.showWhatsNew)))
         menu.addItem(checkForUpdatesItem())
         menu.addItem(.separator())
         menu.addItem(actionItem(title: "Quit", action: #selector(MuesliController.quitApp)))
@@ -717,7 +717,7 @@ final class StatusBarController: NSObject, NSMenuDelegate, NSMenuItemValidation 
                 actions.addItem(item)
             }
         }
-        let hide = actionItem(title: "Hide from muesli", action: #selector(MuesliController.hideCalendarEventFromMenuItem(_:)))
+        let hide = actionItem(title: "Hide from Speak Free", action: #selector(MuesliController.hideCalendarEventFromMenuItem(_:)))
         hide.representedObject = payload
         hide.toolTip = "Hide this occurrence from Coming Up and reminders. The calendar event is not deleted."
         actions.addItem(hide)

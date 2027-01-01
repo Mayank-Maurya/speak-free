@@ -135,10 +135,10 @@ struct PermissionRestartActivity: Equatable {
     var unsentChat = false
 
     var blockingMessage: String? {
-        if recording { return "Finish and save the current recording or dictation before restarting muesli." }
-        if processing { return "Wait for transcription, imports and file changes to finish before restarting muesli." }
-        if assistant { return "Finish or cancel the current AI request before restarting muesli." }
-        if unsentChat { return "Send or clear the chat draft before restarting muesli." }
+        if recording { return "Finish and save the current recording or dictation before restarting Speak Free." }
+        if processing { return "Wait for transcription, imports and file changes to finish before restarting Speak Free." }
+        if assistant { return "Finish or cancel the current AI request before restarting Speak Free." }
+        if unsentChat { return "Send or clear the chat draft before restarting Speak Free." }
         return nil
     }
 }

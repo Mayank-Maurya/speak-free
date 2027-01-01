@@ -90,11 +90,11 @@ enum ExternalShortcutConflict: Equatable, Sendable {
     var badgeText: String {
         switch self {
         case .alreadyInMuesli:
-            return "Already in muesli"
+            return "Already in Speak Free"
         case .existingMuesliShortcut(let currentReplacement):
             return currentReplacement.isEmpty
-                ? "Replaces existing muesli shortcut"
-                : "Replaces muesli shortcut (→ \(currentReplacement))"
+                ? "Replaces existing Speak Free shortcut"
+                : "Replaces Speak Free shortcut (→ \(currentReplacement))"
         case .otherAppShortcut(_, let appName, _):
             return "Conflicts with \(appName)"
         case .duplicateInOtherApp(_, let appName):
@@ -443,7 +443,7 @@ enum ExternalAppMigrationLifecycle {
         if importedCount > 0 {
             return "Imported \(importedCount) \(importedCount == 1 ? "meeting" : "meetings")"
         }
-        return "Meetings already in muesli"
+        return "Meetings already in Speak Free"
     }
 }
 

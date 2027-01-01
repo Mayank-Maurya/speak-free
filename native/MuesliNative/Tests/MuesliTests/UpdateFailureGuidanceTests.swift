@@ -492,7 +492,7 @@ struct UpdateActionRoutingTests {
         let idleTitles = menu.items.map(\.title)
         let idleCheckIndex = try #require(idleTitles.firstIndex(of: "Check for Updates…"))
         #expect(idleCheckIndex > 0)
-        #expect(idleTitles[idleCheckIndex - 1] == "What's New in muesli")
+        #expect(idleTitles[idleCheckIndex - 1] == "What's New in Speak Free")
 
         // Ready to restart: Restart to Update is the very first menu item with separator below, green badge visible
         var invoked = 0
