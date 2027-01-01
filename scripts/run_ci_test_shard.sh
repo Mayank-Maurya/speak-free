@@ -67,6 +67,7 @@ case "${shard}" in
       FeatureTourTests
       FloatingIndicatorVisibilityTests
       FloatingIndicatorPointerInteractionTests
+      BottomPillTests
       IndicatorFrameSizeTests
       RecordingIndicatorStyleTests
       WindowAppearanceTests
